@@ -1,2 +1,67 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bollywood Baazi</title></head><body><h1>Bollywood Baazi</h1><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bollywood Baazi — Trip Edition</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">TRIP EDITION • OFFLINE</div>
+        <h1>Bollywood <span>Baazi</span></h1>
+        <p>Spin a section → Play a card → Let the group guess.</p>
+      </div>
+      <div class="progress" id="progressText">0 / 250 played</div>
+    </header>
+    <section class="game-layout">
+      <div class="wheel-panel">
+        <div class="wheel-wrap">
+          <div class="pointer">▼</div>
+          <canvas id="wheel" width="620" height="620" aria-label="Bollywood section wheel"></canvas>
+          <div class="wheel-center">BAAZI</div>
+        </div>
+        <div class="controls" role="group" aria-label="Game controls">
+          <button id="spinBtn" class="control primary">🎡 SPIN</button>
+          <button id="playBtn" class="control secondary" disabled>▶ PLAY</button>
+        </div>
+        <div class="status" id="status">Press SPIN to choose a section.</div>
+        <div class="used-strip" id="usedStrip"></div>
+      </div>
+      <section class="card-panel" id="cardPanel" aria-live="polite">
+        <div class="empty-state" id="emptyState">
+          <div class="big-icon">🎬</div>
+          <h2>Ready?</h2>
+          <p>The wheel has 5 sections. It will not repeat a section until all 5 have been used.</p>
+        </div>
+        <div class="question-card hidden" id="questionCard">
+          <div class="card-topline">
+            <span class="section-badge" id="sectionBadge">MOVIES</span>
+            <span id="cardNumber">Card 01</span>
+          </div>
+          <h2 id="questionTitle">Question</h2>
+          <p class="question" id="questionText"></p>
+          <div class="visual-box hidden" id="visualBox">
+            <img id="visualImage" alt="Bollywood visual clue" />
+            <p>👀 Guess the movie — no extra hints!</p>
+          </div>
+          <div class="answer-area" id="answerArea">
+            <div class="answer-label">ANSWER</div>
+            <div class="answer" id="answerText"></div>
+          </div>
+          <div class="hint" id="hintText">Tap PLAY to reveal the next card.</div>
+        </div>
+      </section>
+    </section>
+    <footer>
+      <span>250 cards</span><span>•</span><span>50 per section</span><span>•</span><span>Hinglish</span><span>•</span><span>No internet required</span>
+    </footer>
+  </main>
+  <script src="data1.js"></script>
+  <script src="data2.js"></script>
+  <script src="data3.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
